@@ -1,0 +1,286 @@
+/* ==========================================================================
+   Мінімальні правила, які неможливо виразити стандартними класами Tailwind:
+   - @supports (appearance: base-select) для стилізованого <select> у віджеті
+   - SVG-іконка галочки для .is-valid у формі
+   - Стани JS (.is-open, .is-active, .is-disabled, .is-passive, .is-invalid)
+   - Кастомні стрілки та тач-таргети пагінації Swiper.js
+   ========================================================================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Hero-банер тільки на десктопі (>= 1201px), як в оригінальному style.css */
+@media (min-width: 1201px) {
+  .hero-bg {
+    background-image: url('../assets/images/hero-banner.webp');
+    background-size: cover;
+    background-position: right center;
+    background-repeat: no-repeat;
+  }
+}
+
+/* Курсор Typed.js */
+.typed-cursor {
+  color: #8A6500;
+  font-weight: 400;
+}
+
+/* Мобільне бургер-меню (стан керується burger.js) */
+@media (max-width: 768px) {
+  .nav-menu.is-open {
+    display: flex !important;
+  }
+}
+
+.burger-btn.is-active {
+  background-color: #E6F4EA;
+  border-color: #164E3B;
+}
+
+/* Калькулятор: активна вкладка та заблокована картка (керується widget.js) */
+.calc-mode-btn.is-active {
+  background-color: #164E3B !important;
+  color: #FFFFFF !important;
+}
+
+.calc-checkbox-card:has(input:checked) {
+  background-color: #E6F4EA;
+  border-color: #164E3B;
+}
+
+.calc-checkbox-card.is-disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  background-color: #F1F5F9;
+}
+
+.calc-checkbox-card.is-disabled:hover {
+  border-color: #E2E8F0;
+}
+
+.calc-checkbox-card.is-disabled input[type="checkbox"] {
+  cursor: not-allowed;
+}
+
+/* Стилізований <select> у калькуляторі (оригінальний @supports з widget.css) */
+.calc-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23164E3B' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 18px 18px;
+}
+
+@supports (appearance: base-select) {
+  .calc-select,
+  .calc-select::picker(select) {
+    appearance: base-select;
+  }
+
+  .calc-select::picker-icon {
+    display: none;
+  }
+
+  .calc-select:open {
+    border-color: #164E3B;
+    border-bottom-color: #E2E8F0;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    box-shadow: none;
+  }
+
+  .calc-select::picker(select) {
+    top: anchor(bottom);
+    bottom: auto;
+    left: anchor(left);
+    width: anchor-size(width);
+    position-try-fallbacks: none;
+    height: max-content;
+    max-height: none;
+    overflow: visible;
+    margin: 0;
+    padding: 6px;
+    background-color: #FFFFFF;
+    border: 2px solid #164E3B;
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0px 12px 24px -4px rgba(0, 0, 0, 0.12);
+  }
+
+  .calc-select option {
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 14px;
+    color: #0F172A;
+    cursor: pointer;
+    transition: background-color 150ms ease-in-out, color 150ms ease-in-out;
+  }
+
+  .calc-select option:hover {
+    background-color: #E6F4EA;
+    color: #164E3B;
+  }
+
+  .calc-select option:checked {
+    background-color: #164E3B;
+    color: #FFFFFF;
+    font-weight: 600;
+  }
+}
+
+/* Стани клієнтської валідації форми (керуються validation.js) */
+#diagnosticForm input.is-invalid,
+#diagnosticForm textarea.is-invalid,
+.calc-input.is-invalid {
+  background-color: #FFFFFF;
+  border-color: #DC2626 !important;
+}
+
+.calc-input.is-invalid {
+  background-color: #FEF2F2;
+}
+
+#diagnosticForm input.is-invalid:focus-visible,
+#diagnosticForm textarea.is-invalid:focus-visible {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.18);
+}
+
+#diagnosticForm input.is-valid,
+#diagnosticForm textarea.is-valid {
+  padding-right: 42px;
+  background-color: #FFFFFF;
+  border-color: #10B981 !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%2310B981'%3E%3Cpath fill-rule='evenodd' d='M16.704 5.29a1 1 0 010 1.42l-7.5 7.5a1 1 0 01-1.414 0l-3.5-3.5a1 1 0 111.414-1.42L8.5 12.086l6.79-6.796a1 1 0 011.414 0z' clip-rule='evenodd'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 20px 20px;
+}
+
+#diagnosticForm input.is-valid {
+  background-position: right 14px center;
+}
+
+#diagnosticForm textarea.is-valid {
+  background-position: right 14px top 14px;
+}
+
+#diagnosticForm input.is-valid:focus-visible,
+#diagnosticForm textarea.is-valid:focus-visible {
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+}
+
+/* Радіо-кнопки пігулки у формі */
+.radio-item input[type="radio"]:checked + label {
+  color: #164E3B;
+  font-weight: 600;
+  background-color: #E6F4EA;
+  border-color: #164E3B;
+}
+
+.radio-item input[type="radio"]:focus-visible + label {
+  outline: 2px solid #D4AF37;
+  outline-offset: 2px;
+}
+
+/* Пасивна кнопка відправки форми */
+#submitBtn.is-passive {
+  background-color: #E2E8F0;
+  color: #475569;
+  border-color: #E2E8F0;
+  box-shadow: none;
+}
+
+#submitBtn.is-passive:hover {
+  background-color: #CBD5E1;
+  color: #0F172A;
+  border-color: #64748B;
+}
+
+/* Swiper.js: стрілки та збільшені тач-таргети пагінації */
+.testimonials-slider-wrapper .testimonials-swiper {
+  padding: 20px 8px 64px;
+  --swiper-pagination-bottom: 6px;
+}
+
+.testimonials-slider-wrapper .swiper-button-prev,
+.testimonials-slider-wrapper .swiper-button-next {
+  width: 44px;
+  height: 44px;
+  top: calc(50% - 20px);
+  margin-top: 0;
+  transform: translateY(-50%);
+  padding: 0;
+  background: #FFFFFF;
+  border-radius: 9999px;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  color: #164E3B;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.testimonials-slider-wrapper .swiper-button-prev { left: 0; }
+.testimonials-slider-wrapper .swiper-button-next { right: 0; }
+
+.testimonials-slider-wrapper .swiper-button-prev:hover,
+.testimonials-slider-wrapper .swiper-button-next:hover {
+  background: #164E3B;
+  border-color: #164E3B;
+  color: #FFFFFF;
+}
+
+.testimonials-slider-wrapper .swiper-button-prev::after,
+.testimonials-slider-wrapper .swiper-button-next::after {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.testimonials-slider-wrapper .testimonials-swiper .swiper-pagination {
+  bottom: 6px;
+  top: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.testimonials-slider-wrapper .testimonials-swiper .swiper-pagination .swiper-pagination-bullet {
+  width: 28px;
+  height: 28px;
+  margin: 0 2px;
+  background: transparent;
+  opacity: 1;
+  position: relative;
+}
+
+.testimonials-slider-wrapper .testimonials-swiper .swiper-pagination .swiper-pagination-bullet::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: #64748B;
+  opacity: 0.45;
+  transition: opacity 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.testimonials-slider-wrapper .testimonials-swiper .swiper-pagination .swiper-pagination-bullet-active::after {
+  background: #164E3B;
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.15);
+}
+
+@media (max-width: 640px) {
+  .testimonials-slider-wrapper .swiper-button-prev,
+  .testimonials-slider-wrapper .swiper-button-next {
+    display: none;
+  }
+}

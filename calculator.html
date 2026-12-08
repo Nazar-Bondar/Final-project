@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Калькулятор вартості ремонту та апгрейду — Chip & Byte</title>
+  <meta name="description" content="Інтерактивний калькулятор Chip & Byte: розрахунок вартості ремонту або апгрейду ноутбука, ПК, відеокарти чи монітора з перенесенням у заявку.">
+  <meta name="theme-color" content="#164E3B">
+
+  <!-- Open Graph & Social SEO -->
+  <meta property="og:title" content="Калькулятор вартості ремонту та апгрейду — Chip & Byte">
+  <meta property="og:description" content="Інтерактивний калькулятор Chip & Byte: розрахунок вартості ремонту або апгрейду ноутбука, ПК, відеокарти чи монітора з перенесенням у заявку.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:image" content="assets/images/hero-banner.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Калькулятор вартості ремонту та апгрейду — Chip & Byte">
+  <meta name="twitter:description" content="Інтерактивний калькулятор Chip & Byte: розрахунок вартості ремонту або апгрейду ноутбука, ПК, відеокарти чи монітора з перенесенням у заявку.">
+
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+
+  <!-- Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Raleway:wght@600;700&display=swap">
+
+  <!-- Миттєве застосування теми до рендеру (без миготіння) -->
+  <script>(function(){try{var s=localStorage.getItem('chipbyte-theme');if(s==='dark'||(!s&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');}}catch(e){}})();</script>
+
+  <!-- Tailwind CSS + дизайн-токени -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="css/tailwind-extras.css">
+  <script src="assets/js/widget.js" defer></script>
+  <!-- Базові скрипти -->
+  <script src="assets/js/theme.js" defer></script>
+  <script src="assets/js/burger.js" defer></script>
+
+  <!-- Vercel Web Analytics -->
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body class="font-sans text-[16px] leading-[1.5] text-ink-primary bg-bg-default dark:bg-slate-950 dark:text-slate-100 antialiased min-h-screen flex flex-col">
+  <svg aria-hidden="true" class="svg-sprite hidden" xmlns="http://www.w3.org/2000/svg">
+<symbol id="icon-arrow-right" viewbox="0 0 24 24">
+<path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</symbol>
+<symbol id="icon-arrow-down" viewbox="0 0 24 24">
+<path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</symbol>
+<symbol id="icon-bars" viewbox="0 0 24 24">
+<path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+</symbol>
+<symbol id="icon-close" viewbox="0 0 24 24">
+<path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+</symbol>
+<symbol id="icon-check" viewbox="0 0 24 24">
+<path d="M5 13l4 4L19 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"></path>
+</symbol>
+<symbol id="icon-calculator" viewbox="0 0 24 24">
+<rect fill="none" height="20" rx="2" stroke="currentColor" stroke-width="2" width="16" x="4" y="2"></rect>
+<path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h2M14 19h2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+</symbol>
+<symbol id="icon-zoom" viewbox="0 0 24 24">
+<circle cx="11" cy="11" fill="none" r="7" stroke="currentColor" stroke-width="2"></circle>
+<path d="M20 20l-3.5-3.5M11 8v6M8 11h6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+</symbol>
+<symbol id="icon-star" viewbox="0 0 24 24">
+<path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3 6.2 20.4l1.1-6.5-4.7-4.6 6.5-.9L12 2.5z" fill="currentColor"></path>
+</symbol>
+<symbol id="icon-star-outline" viewbox="0 0 24 24">
+<path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3 6.2 20.4l1.1-6.5-4.7-4.6 6.5-.9L12 2.5z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8"></path>
+</symbol>
+<symbol id="icon-wrench" viewbox="0 0 24 24">
+<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</symbol>
+<symbol id="icon-chip" viewbox="0 0 24 24">
+<rect fill="none" height="12" rx="2" stroke="currentColor" stroke-width="2" width="12" x="6" y="6"></rect>
+<rect fill="none" height="5" stroke="currentColor" stroke-width="1.8" width="5" x="9.5" y="9.5"></rect>
+<path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+</symbol>
+<symbol id="icon-play" viewbox="0 0 24 24">
+<path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.14-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z" fill="currentColor"></path>
+</symbol>
+</svg>
+  <header class="header bg-surface-default border-b border-border-subtle sticky top-0 z-[100] dark:bg-slate-950/95 dark:border-slate-800">
+<div class="header-container max-w-[1280px] mx-auto py-3 px-6 flex items-center justify-between gap-6">
+<a aria-label="Chip &amp; Byte Головна" class="logo inline-flex items-center gap-2 min-h-[44px] shrink-0" href="index.html">
+<img alt="" aria-hidden="true" class="logo-icon w-8 h-8 object-contain" height="32" src="assets/icons/logo.svg" width="32"/>
+<span class="logo-text text-[20px] font-bold text-primary tracking-[-0.01em] dark:text-slate-100">Chip &amp; Byte</span>
+</a>
+<nav aria-label="Головна навігація" class="nav-menu hidden md:flex md:static md:flex-row md:items-center md:gap-4 md:p-0 md:border-0 md:shadow-none absolute top-full left-0 right-0 flex-col items-stretch gap-1 px-6 pt-4 pb-6 bg-surface-default border-b border-border-subtle shadow-md dark:bg-slate-950 dark:border-slate-800" id="mobileNav">
+
+
+
+
+
+<a class="inline-flex items-center min-h-[44px] px-2 py-3 md:py-0 text-[16px] md:text-[14px] font-medium text-ink-secondary dark:text-slate-300 hover:text-primary dark:hover:text-accent hover:bg-surface-card dark:hover:bg-slate-800 md:hover:bg-transparent md:dark:hover:bg-transparent rounded-[8px] md:rounded-none md:whitespace-nowrap transition-colors duration-150" href="index.html">Головна</a><a class="inline-flex items-center min-h-[44px] px-2 py-3 md:py-0 text-[16px] md:text-[14px] font-medium text-ink-secondary dark:text-slate-300 hover:text-primary dark:hover:text-accent hover:bg-surface-card dark:hover:bg-slate-800 md:hover:bg-transparent md:dark:hover:bg-transparent rounded-[8px] md:rounded-none md:whitespace-nowrap transition-colors duration-150" href="services.html">Послуги</a><a aria-current="page" class="inline-flex items-center min-h-[44px] px-2 py-3 md:py-0 text-[16px] md:text-[14px] font-semibold text-primary dark:text-accent bg-surface-mint md:bg-transparent dark:bg-slate-800 md:dark:bg-transparent rounded-[8px] md:rounded-none md:whitespace-nowrap" href="calculator.html">Калькулятор</a><a class="inline-flex items-center min-h-[44px] px-2 py-3 md:py-0 text-[16px] md:text-[14px] font-medium text-ink-secondary dark:text-slate-300 hover:text-primary dark:hover:text-accent hover:bg-surface-card dark:hover:bg-slate-800 md:hover:bg-transparent md:dark:hover:bg-transparent rounded-[8px] md:rounded-none md:whitespace-nowrap transition-colors duration-150" href="about.html">Про нас</a><a class="inline-flex items-center min-h-[44px] px-2 py-3 md:py-0 text-[16px] md:text-[14px] font-medium text-ink-secondary dark:text-slate-300 hover:text-primary dark:hover:text-accent hover:bg-surface-card dark:hover:bg-slate-800 md:hover:bg-transparent md:dark:hover:bg-transparent rounded-[8px] md:rounded-none md:whitespace-nowrap transition-colors duration-150" href="contacts.html">Контакти</a><a class="btn btn-primary nav-mobile-cta inline-flex items-center justify-center gap-2 min-h-[44px] px-[18px] py-[10px] rounded-[8px] text-[14px] font-semibold cursor-pointer border border-transparent transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 bg-primary text-white hover:bg-primary-hover md:hidden mt-3 py-3" href="contacts.html#booking">
+          Записатись на діагностику
+          <svg aria-hidden="true" class="icon-svg icon-inline inline-block w-[1em] h-[1em] fill-current shrink-0 align-middle ml-[2px]"><use href="#icon-arrow-right"></use></svg>
+</a>
+</nav>
+<div class="header-action flex items-center gap-4 shrink-0"><button aria-label="Увімкнути темну тему" aria-pressed="false" class="inline-flex items-center justify-center w-[44px] h-[44px] bg-transparent border border-border-subtle dark:border-slate-700 rounded-[8px] text-primary dark:text-accent hover:bg-surface-mint dark:hover:bg-slate-800 hover:border-primary dark:hover:border-accent cursor-pointer transition-colors duration-150" data-theme-toggle="" type="button">
+<svg aria-hidden="true" class="w-5 h-5" data-icon="moon" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<svg aria-hidden="true" class="w-5 h-5 hidden" data-icon="sun" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</button>
+<a class="btn btn-primary inline-flex items-center justify-center gap-2 min-h-[44px] px-[18px] py-[10px] rounded-[8px] text-[14px] font-semibold cursor-pointer border border-transparent transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 bg-primary text-white hover:bg-primary-hover hidden md:inline-flex" href="contacts.html#booking">
+          Записатись на діагностику
+          <svg aria-hidden="true" class="icon-svg icon-inline inline-block w-[1em] h-[1em] fill-current shrink-0 align-middle ml-[2px]"><use href="#icon-arrow-right"></use></svg>
+</a>
+<button aria-controls="mobileNav" aria-expanded="false" aria-label="Відкрити меню навігації" class="burger-btn inline-flex md:hidden items-center justify-center w-[44px] h-[44px] bg-transparent border border-border-subtle rounded-[8px] text-primary cursor-pointer hover:bg-surface-mint hover:border-primary transition-colors duration-150 dark:border-slate-700 dark:text-slate-100 dark:hover:bg-slate-800" id="burgerBtn" type="button">
+<svg aria-hidden="true" class="icon-svg icon-burger inline-block w-[1em] h-[1em] fill-current shrink-0 align-middle !w-[22px] !h-[22px]"><use href="#icon-bars"></use></svg>
+</button>
+</div>
+</div>
+</header>
+  <main class="main-content flex-1">
+    <section aria-labelledby="calc-heading" class="calc-widget-section py-16 bg-surface-default border-y border-border-subtle dark:bg-slate-950 dark:border-slate-800" id="calculator">
+<div class="calc-widget-container max-w-[1280px] mx-auto px-4 sm:px-6">
+<header class="calc-widget-header max-w-[680px] mb-6">
+<span class="badge inline-block text-[12px] font-bold leading-[1.4] tracking-[0.05em] uppercase text-accent-strong mb-2 dark:text-accent">Прозорий кошторис</span>
+<h2 class="section-title font-heading text-[28px] leading-[1.25] tracking-[-0.01em] font-bold text-primary mb-2 dark:text-emerald-300" id="calc-heading">Калькулятор вартості послуг</h2>
+<p class="section-desc text-[14px] text-ink-secondary mb-8 dark:text-slate-300">
+            Оберіть режим, вкажіть параметри пристрою — орієнтовна ціна та термін оновлюються миттєво.
+          </p>
+</header>
+<!-- Перемикач режимів -->
+<div aria-label="Режим калькулятора" class="calc-mode-bar grid grid-cols-2 w-full max-w-[440px] mx-auto mb-8 border-[1.5px] border-border-subtle rounded-[12px] overflow-hidden shadow-xs dark:border-slate-700" role="tablist">
+<button aria-controls="panel-repair" aria-selected="true" class="calc-mode-btn is-active w-full min-h-[46px] py-3 px-4 inline-flex items-center justify-center gap-2 text-[14px] font-semibold text-ink-secondary bg-surface-default cursor-pointer transition-colors duration-150 hover:bg-surface-card hover:text-primary border-r-[1.5px] border-border-subtle dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white dark:border-slate-700" data-mode="repair" id="mode-repair-btn" role="tab" type="button">
+<svg aria-hidden="true" class="icon-svg inline-block w-[1em] h-[1em] fill-current shrink-0 align-middle"><use href="#icon-wrench"></use></svg>
+            Ремонт
+          </button>
+<button aria-controls="panel-upgrade" aria-selected="false" class="calc-mode-btn w-full min-h-[46px] py-3 px-4 inline-flex items-center justify-center gap-2 text-[14px] font-semibold text-ink-secondary bg-surface-default cursor-pointer transition-colors duration-150 hover:bg-surface-card hover:text-primary dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white" data-mode="upgrade" id="mode-upgrade-btn" role="tab" type="button">
+<svg aria-hidden="true" class="icon-svg inline-block w-[1em] h-[1em] fill-current shrink-0 align-middle"><use href="#icon-chip"></use></svg>
+            Апгрейд
+          </button>
+</div>
+<div class="calc-layout grid grid-cols-1 lg:grid-cols-[1.35fr_1fr] gap-8 items-start" id="repairCalculator">
+<!-- Ліва колонка: параметри -->
+<div class="calc-controls bg-bg-default border border-border-subtle rounded-[16px] p-4 sm:p-6 dark:bg-slate-900 dark:border-slate-800">
+<!-- ==================== РЕЖИМ 1: РЕМОНТ ==================== -->
+<div aria-labelledby="mode-repair-btn" class="calc-panel flex flex-col gap-6" id="panel-repair" role="tabpanel">
+<div class="calc-field flex flex-col gap-2">
+<label class="calc-label text-[14px] font-semibold text-ink-primary dark:text-slate-200" for="repair-device">Тип пристрою</label>
+<select class="calc-select w-full min-h-[46px] py-3 pl-4 pr-11 text-[16px] font-medium text-ink-primary bg-surface-default border-2 border-border-subtle rounded-[12px] outline-none shadow-xs cursor-pointer transition-all duration-150 hover:border-primary hover:bg-surface-mint focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-surface-mint dark:bg-slate-950 dark:text-slate-100 dark:border-slate-700 dark:hover:border-emerald-500 dark:hover:bg-slate-900" id="repair-device">
+<option value="laptop">Ноутбук</option>
+<option value="pc">Стаціонарний ПК</option>
+<option value="gpu">Відеокарта</option>
+<option value="monitor">Монітор</option>
+</select>
+</div>
+<fieldset class="calc-options border-0 p-0 m-0 flex flex-col gap-3">
+<legend class="calc-label text-[14px] font-semibold text-ink-primary mb-2 dark:text-slate-200">Оберіть несправності / роботи</legend>
+<label class="calc-checkbox-card flex items-center gap-3 py-3 px-4 bg-surface-default border-[1.5px] border-border-subtle rounded-[12px] cursor-pointer transition-all duration-150 hover:border-primary dark:bg-slate-950 dark:border-slate-800 dark:hover:border-emerald-500">
+<input checked="" class="repair-work w-5 h-5 accent-primary shrink-0 cursor-pointer" data-label="Чистка від пилу та заміна термопасти" data-price="800" type="checkbox" value="cleaning"/>
+<span class="calc-checkbox-text flex flex-col gap-0.5">
+<strong class="text-[14px] font-semibold text-ink-primary dark:text-slate-100">Чистка від пилу та заміна термопасти</strong>
+<span class="text-[12px] text-ink-secondary dark:text-slate-400">від 800 грн • 1 день</span>
+</span>
+</label>
+<label class="calc-checkbox-card flex items-center gap-3 py-3 px-4 bg-surface-default border-[1.5px] border-border-subtle rounded-[12px] cursor-pointer transition-all duration-150 hover:border-primary dark:bg-slate-950 dark:border-slate-800 dark:hover:border-emerald-500">
+<input class="repair-work w-5 h-5 accent-primary shrink-0 cursor-pointer" data-label="Не вмикається" data-price="2200" type="checkbox" value="power"/>
+<span class="calc-checkbox-text flex flex-col gap-0.5">
+<strong class="text-[14px] font-semibold text-ink-primary dark:text-slate-100">Не вмикається</strong>
+<span class="text-[12px] text-ink-secondary dark:text-slate-400">від 2 200 грн • 2–3 дні</span>
+</span>
+</label>
+<label class="calc-checkbox-card flex items-center gap-3 py-3 px-4 bg-surface-default border-[1.5px] border-border-subtle rounded-[12px] cursor-pointer transition-all duration-150 hover:border-primary dark:bg-slate-950 dark:border-slate-800 dark:hover:border-emerald-500">
+<input class="repair-work w-5 h-5 accent-primary shrink-0 cursor-pointer" data-label="Складний ремонт плати (заміна відеочіпа, мікросхем)" data-price="3000" type="checkbox" value="bga"/>
+<span class="calc-checkbox-text flex flex-col gap-0.5">
+<strong class="text-[14px] font-semibold text-ink-primary dark:text-slate-100">Складний ремонт плати (відеочіп, мікросхеми)</strong>
+<span class="text-[12px] text-ink-secondary dark:text-slate-400">від 3 000 грн • 3–4 дні</span>
+</span>
+</label>
+<label class="calc-checkbox-card flex items-center gap-3 py-3 px-4 bg-surface-default border-[1.5px] border-border-subtle rounded-[12px] cursor-pointer transition-all duration-150 hover:border-primary dark:bg-slate-950 dark:border-slate-800 dark:hover:border-emerald-500" id="repair-os-card">
+<input class="repair-work w-5 h-5 accent-primary shrink-0 cursor-pointer" data-label="Встановлення ОС, драйверів та налаштування BIOS" data-price="600" id="repair-os" type="checkbox" value="os"/>
+<span class="calc-checkbox-text flex flex-col gap-0.5">
+<strong class="text-[14px] font-semibold text-ink-primary dark:text-slate-100">Встановлення ОС, драйверів та налаштування BIOS</strong>
+<span class="text-[12px] text-ink-secondary dark:text-slate-400" id="repair-os-note">від 600 грн • 1 день</span>
+</span>
+</label>
+</fieldset>
+<fieldset class="calc-options border-0 p-0 m-0 flex flex-col gap-3">
+<legend class="calc-label text-[14px] font-semibold text-ink-primary mb-2 dark:text-slate-200">Додаткові умови</legend>
+<label class="calc-checkbox-card flex items-center gap-3 py-3 px-4 bg-surface-default border-[1.5px] border-border-subtle rounded-[12px] cursor-pointer transition-all duration-150 hover:border-primary dark:bg-slate-950 dark:border-slate-800 dark:hover:border-emerald-500">
+<input class="w-5 h-5 accent-primary shrink-0 cursor-pointer" id="repair-urgent" type="checkbox"/>
+<span class="calc-checkbox-text flex flex-col gap-0.5">
+<strong class="text-[14px] font-semibold text-ink-primary dark:text-slate-100">Терміновий ремонт (до 24 год)</strong>
+<span class="text-[12px] text-ink-secondary dark:text-slate-400">+30% до вартості робіт</span>
+</span>
+</label>
+<label class="calc-checkbox-card flex items-center gap-3 py-3 px-4 bg-surface-default border-[1.5px] border-border-subtle rounded-[12px] cursor-pointer transition-all duration-150 hover:border-primary dark:bg-slate-950 dark:border-slate-800 dark:hover:border-emerald-500">
+<input class="w-5 h-5 accent-primary shrink-0 cursor-pointer" id="repair-delivery" type="checkbox"/>
+<span class="calc-checkbox-text flex flex-col gap-0.5">
+<strong class="text-[14px] font-semibold text-ink-primary dark:text-slate-100">Доставка кур'єром або Новою Поштою</strong>
+<span class="text-[12px] text-ink-secondary dark:text-slate-400">+250 грн</span>
+</span>
+</label>
+</fieldset>
+</div>
+<!-- ==================== РЕЖИМ 2: АПГРЕЙД ==================== -->
+<div aria-labelledby="mode-upgrade-btn" class="calc-panel flex flex-col gap-6" hidden="" id="panel-upgrade" role="tabpanel">
+<div class="calc-field flex flex-col gap-2">
+<label class="calc-label text-[14px] font-semibold text-ink-primary dark:text-slate-200" for="upgrade-device">Пристрій для апгрейду</label>
+<select class="calc-select w-full min-h-[46px] py-3 pl-4 pr-11 text-[16px] font-medium text-ink-primary bg-surface-default border-2 border-border-subtle rounded-[12px] outline-none shadow-xs cursor-pointer transition-all duration-150 hover:border-primary hover:bg-surface-mint focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-surface-mint dark:bg-slate-950 dark:text-slate-100 dark:border-slate-700 dark:hover:border-emerald-500 dark:hover:bg-slate-900" id="upgrade-device">
+<option value="pc">Стаціонарний ПК</option>
+<option value="laptop">Ноутбук</option>
+</select>
+</div>
+<!-- Оперативна пам'ять: числове поле + синхронізований слайдер -->
+<div class="calc-field flex flex-col gap-2">
+<div class="calc-label-row flex justify-between items-baseline flex-wrap gap-2">
+<label class="calc-label text-[14px] font-semibold text-ink-primary dark:text-slate-200" for="upgrade-ram-input">Додати оперативної пам'яті (ГБ)</label>
+<span class="calc-hint-inline text-[12px] text-ink-secondary dark:text-slate-400" id="upgrade-ram-hint">від 0 до 128 ГБ (крок 4 ГБ, 110 грн / ГБ)</span>
+</div>
+<div class="calc-ram-controls flex items-center gap-4">
+<input aria-label="Слайдер обсягу оперативної пам'яті" class="calc-range flex-1 accent-primary cursor-pointer" id="upgrade-ram-range" max="128" min="0" step="4" type="range" value="16"/>
+<input aria-describedby="upgrade-ram-error" aria-invalid="false" class="calc-input calc-input--short min-h-[46px] py-3 px-4 text-[16px] text-ink-primary bg-surface-default border-2 border-border-subtle rounded-[12px] outline-none transition-all duration-150 focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-surface-mint w-[100px] text-center shrink-0 dark:bg-slate-950 dark:text-slate-100 dark:border-slate-700" id="upgrade-ram-input" max="128" min="0" step="4" type="number" value="16"/>
+</div>
+<p class="calc-error text-[12px] font-medium text-feedback-error m-0" hidden="" id="upgrade-ram-error" role="alert"></p>
+</div>
+<!-- SSD -->
+<div class="calc-field flex flex-col gap-2">
+<label class="calc-label text-[14px] font-semibold text-ink-primary dark:text-slate-200" for="upgrade-ssd">Встановлення швидкого SSD-диска</label>
+<select class="calc-select w-full min-h-[46px] py-3 pl-4 pr-11 text-[16px] font-medium text-ink-primary bg-surface-default border-2 border-border-subtle rounded-[12px] outline-none shadow-xs cursor-pointer transition-all duration-150 hover:border-primary hover:bg-surface-mint focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-surface-mint dark:bg-slate-950 dark:text-slate-100 dark:border-slate-700 dark:hover:border-emerald-500 dark:hover:bg-slate-900" id="upgrade-ssd">
+<option data-price="0" value="none">Не потрібно (0 грн)</option>
+<option data-price="1900" value="512">512 ГБ SSD (+1 900 грн)</option>
+<option data-price="3200" value="1000">1 ТБ SSD (+3 200 грн)</option>
+<option data-price="5800" value="2000">2 ТБ SSD (+5 800 грн)</option>
+</select>
+</div>
+<!-- Додаткові роботи апгрейду -->
+<fieldset class="calc-options border-0 p-0 m-0 flex flex-col gap-3">
+<legend class="calc-label text-[14px] font-semibold text-ink-primary mb-2 dark:text-slate-200">Додатковий апгрейд</legend>
+<label class="calc-checkbox-card flex items-center gap-3 py-3 px-4 bg-surface-default border-[1.5px] border-border-subtle rounded-[12px] cursor-pointer transition-all duration-150 hover:border-primary dark:bg-slate-950 dark:border-slate-800 dark:hover:border-emerald-500" id="upgrade-cpu-card">
+<input class="w-5 h-5 accent-primary shrink-0 cursor-pointer" id="upgrade-cpu" type="checkbox"/>
+<span class="calc-checkbox-text flex flex-col gap-0.5">
+<strong class="text-[14px] font-semibold text-ink-primary dark:text-slate-100">Заміна процесора + оновлення BIOS</strong>
+<span class="text-[12px] text-ink-secondary dark:text-slate-400" id="upgrade-cpu-note">+900 грн (робота без вартості процесора)</span>
+</span>
+</label>
+<label class="calc-checkbox-card flex items-center gap-3 py-3 px-4 bg-surface-default border-[1.5px] border-border-subtle rounded-[12px] cursor-pointer transition-all duration-150 hover:border-primary dark:bg-slate-950 dark:border-slate-800 dark:hover:border-emerald-500">
+<input class="w-5 h-5 accent-primary shrink-0 cursor-pointer" id="upgrade-cooling" type="checkbox"/>
+<span class="calc-checkbox-text flex flex-col gap-0.5">
+<strong class="text-[14px] font-semibold text-ink-primary dark:text-slate-100">Покращення охолодження (новий кулер / топова термопаста)</strong>
+<span class="text-[12px] text-ink-secondary dark:text-slate-400">+750 грн</span>
+</span>
+</label>
+<label class="calc-checkbox-card flex items-center gap-3 py-3 px-4 bg-surface-default border-[1.5px] border-border-subtle rounded-[12px] cursor-pointer transition-all duration-150 hover:border-primary dark:bg-slate-950 dark:border-slate-800 dark:hover:border-emerald-500" id="upgrade-migration-card">
+<input class="w-5 h-5 accent-primary shrink-0 cursor-pointer" id="upgrade-migration" type="checkbox"/>
+<span class="calc-checkbox-text flex flex-col gap-0.5">
+<strong class="text-[14px] font-semibold text-ink-primary dark:text-slate-100">Перенесення ОС та файлів на новий SSD</strong>
+<span class="text-[12px] text-ink-secondary dark:text-slate-400" id="upgrade-migration-note">+500 грн</span>
+</span>
+</label>
+</fieldset>
+</div>
+</div>
+<!-- Права колонка: живий кошторис -->
+<aside aria-live="polite" class="calc-summary bg-surface-mint border border-border-mint rounded-[16px] p-4 sm:p-6 flex flex-col gap-6 lg:sticky lg:top-24 dark:bg-emerald-950/40 dark:border-emerald-900">
+<div class="calc-summary-head flex justify-between items-center gap-3">
+<h3 class="calc-summary-title font-heading text-[22px] font-bold text-primary dark:text-emerald-300">Попередній кошторис</h3>
+<span class="calc-mode-badge bg-surface-default text-primary border border-border-mint px-2.5 py-1 rounded-full text-[12px] font-bold uppercase dark:bg-slate-900 dark:text-accent dark:border-emerald-800" id="calc-mode-badge">Ремонт</span>
+</div>
+<dl class="calc-breakdown flex flex-col gap-3">
+<div class="calc-row flex justify-between items-center gap-4 text-[14px] text-ink-secondary dark:text-slate-300">
+<dt>Пристрій</dt>
+<dd class="font-semibold text-ink-primary text-right dark:text-white" id="calc-summary-device">Ноутбук</dd>
+</div>
+<div class="calc-row flex justify-between items-center gap-4 text-[14px] text-ink-secondary dark:text-slate-300">
+<dt>Основна частина</dt>
+<dd class="font-semibold text-ink-primary text-right dark:text-white" id="calc-base-sum">800 грн</dd>
+</div>
+<div class="calc-row flex justify-between items-center gap-4 text-[14px] text-ink-secondary dark:text-slate-300">
+<dt>Додатково</dt>
+<dd class="font-semibold text-ink-primary text-right dark:text-white" id="calc-extras-sum">0 грн</dd>
+</div>
+<div class="calc-row flex justify-between items-center gap-4 text-[14px] text-ink-secondary dark:text-slate-300">
+<dt>Орієнтовний термін</dt>
+<dd class="font-semibold text-ink-primary text-right dark:text-white" id="calc-eta">1 день</dd>
+</div>
+</dl>
+<div class="calc-total-box pt-4 border-t border-border-mint flex flex-col gap-1 dark:border-emerald-900">
+<span class="calc-total-label text-[14px] text-ink-secondary dark:text-slate-300">Орієнтовна вартість:</span>
+<strong class="calc-total-price font-heading text-[26px] sm:text-[32px] leading-[1.2] font-bold text-primary dark:text-accent" id="calc-total-price">800 грн</strong>
+</div>
+<p class="calc-notice text-[12px] font-medium leading-[1.45] text-primary bg-surface-default border border-border-mint rounded-[8px] p-3 m-0 dark:bg-slate-900 dark:text-emerald-200 dark:border-emerald-800" hidden="" id="calc-global-notice" role="status"></p>
+<p class="calc-error text-[12px] font-medium text-feedback-error m-0" hidden="" id="calc-global-error" role="alert"></p>
+<div class="calc-summary-actions flex flex-col gap-3">
+<button class="btn btn-primary calc-btn-full inline-flex items-center justify-center gap-2 min-h-[44px] px-[18px] py-[10px] rounded-[8px] text-[14px] font-semibold cursor-pointer border border-transparent transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 bg-primary text-white hover:bg-primary-hover w-full min-h-[46px] disabled:opacity-55 disabled:cursor-not-allowed" id="calc-apply-btn" type="button">
+<span id="calc-apply-text">Перенести розрахунок у заявку</span>
+<svg aria-hidden="true" class="icon-svg icon-inline inline-block w-[1em] h-[1em] fill-current shrink-0 align-middle ml-[2px]"><use href="#icon-arrow-down"></use></svg>
+</button>
+<button class="btn btn-secondary calc-btn-full inline-flex items-center justify-center gap-2 min-h-[44px] px-[18px] py-[10px] rounded-[8px] text-[14px] font-semibold cursor-pointer border border-transparent transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 bg-white/95 text-primary border-border-subtle hover:bg-surface-card hover:border-primary w-full min-h-[46px] disabled:opacity-55 disabled:cursor-not-allowed dark:bg-slate-900 dark:text-slate-100 dark:border-slate-700 dark:hover:bg-slate-800 dark:hover:border-accent" id="calc-reset-btn" type="button">
+                Скинути параметри
+              </button>
+</div>
+</aside>
+</div>
+</div>
+</section>
+  </main>
+  
+  <footer class="footer bg-surface-default border-t border-border-subtle pt-12 pb-8 dark:bg-slate-950 dark:border-slate-800">
+<div class="footer-container max-w-[1280px] mx-auto px-6 grid grid-cols-1 md:grid-cols-[2fr_1.2fr_1fr_1fr] gap-6 md:gap-8">
+<div class="footer-col brand-col">
+<a aria-label="Chip &amp; Byte Головна" class="logo inline-flex items-center gap-2 min-h-[44px] shrink-0" href="index.html">
+<img alt="" aria-hidden="true" class="logo-icon w-8 h-8 object-contain" height="32" src="assets/icons/logo.svg" width="32"/>
+<span class="logo-text text-[20px] font-bold text-primary tracking-[-0.01em] dark:text-slate-100">Chip &amp; Byte</span>
+</a>
+<p class="brand-desc text-[14px] text-ink-secondary mt-3 mb-4 leading-[1.45] dark:text-slate-400">Ремонт комп'ютерної техніки та електроніки. Точність у деталях, турбота про ваші пристрої.</p>
+<p class="copyright text-[12px] text-ink-muted dark:text-slate-500">© 2026 Chip &amp; Byte. Всі права захищені.</p>
+</div>
+<div class="footer-col">
+<strong class="col-title block text-[14px] font-bold text-ink-primary mb-3 dark:text-slate-100">Завітайте до сервісу</strong>
+<address class="contact-info not-italic flex flex-col gap-2 text-[14px] text-ink-secondary dark:text-slate-400">
+<span class="contact-item">Пн-Сб 09:00 – 19:00</span>
+<span class="contact-item">вул. Лукаша, 4в</span>
+<span class="contact-item"><a class="inline-flex items-center min-h-[36px] hover:text-primary transition-colors duration-150 dark:hover:text-accent" href="tel:+380441234567">+380 (44) 123-45-67</a></span>
+</address>
+</div>
+<nav aria-label="Навігація у підвалі" class="footer-col">
+<strong class="col-title block text-[14px] font-bold text-ink-primary mb-3 dark:text-slate-100">Навігація</strong>
+<ul class="footer-links flex flex-col gap-1 text-[14px] text-ink-secondary dark:text-slate-400">
+<li><a class="inline-flex items-center min-h-[36px] hover:text-primary transition-colors duration-150 dark:hover:text-accent" href="services.html">Послуги</a></li>
+<li><a class="inline-flex items-center min-h-[36px] hover:text-primary transition-colors duration-150 dark:hover:text-accent" href="calculator.html">Калькулятор</a></li>
+<li><a class="inline-flex items-center min-h-[36px] hover:text-primary transition-colors duration-150 dark:hover:text-accent" href="contacts.html#booking">Запис на діагностику</a></li>
+<li><a class="inline-flex items-center min-h-[36px] hover:text-primary transition-colors duration-150 dark:hover:text-accent" href="about.html">Про нас</a></li>
+</ul>
+</nav>
+<nav aria-label="Додаткова інформація" class="footer-col">
+<strong class="col-title block text-[14px] font-bold text-ink-primary mb-3 dark:text-slate-100">Інформація</strong>
+<ul class="footer-links flex flex-col gap-1 text-[14px] text-ink-secondary dark:text-slate-400">
+<li><a class="inline-flex items-center min-h-[36px] hover:text-primary transition-colors duration-150 dark:hover:text-accent" href="services.html#cases">Наші роботи</a></li>
+<li><a class="inline-flex items-center min-h-[36px] hover:text-primary transition-colors duration-150 dark:hover:text-accent" href="index.html#testimonials">Відгуки</a></li>
+</ul>
+</nav>
+</div>
+</footer>
+</body>
+</html>

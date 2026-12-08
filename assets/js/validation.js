@@ -287,6 +287,40 @@ document.addEventListener('DOMContentLoaded', () => {
     updateSubmitButtonVisualState();
   });
 
+  // Автопідстановка розрахунку, переданого зі сторінки calculator.html
+  const calcBanner = document.getElementById('calcTransferBanner');
+  const clearCalcBannerBtn = document.getElementById('clearCalcBannerBtn');
+  try {
+    const rawTransfer = sessionStorage.getItem('chipbyte-calc-transfer');
+    if (rawTransfer) {
+      const payload = JSON.parse(rawTransfer);
+      if (payload && payload.bookingRadio) {
+        const radio = form.querySelector(
+          `input[name="deviceType"][value="${payload.bookingRadio}"]`
+        );
+        if (radio) {
+          radio.checked = true;
+          validateDeviceType();
+        }
+      }
+      if (payload && payload.text) {
+        messageTextarea.value = payload.text;
+        autoResizeTextarea(messageTextarea);
+        validateMessage();
+      }
+      if (calcBanner) calcBanner.hidden = false;
+      sessionStorage.removeItem('chipbyte-calc-transfer');
+    }
+  } catch (_) {
+    // ігноруємо помилки sessionStorage
+  }
+
+  if (clearCalcBannerBtn && calcBanner) {
+    clearCalcBannerBtn.addEventListener('click', () => {
+      calcBanner.hidden = true;
+    });
+  }
+
   // Початковий пасивний стан кнопки при завантаженні сторінки
   updateSubmitButtonVisualState();
 

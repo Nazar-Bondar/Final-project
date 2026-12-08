@@ -30,7 +30,7 @@
         <div class="card-meta flex gap-2 mb-3">
           <span class="badge-tag inline-block bg-surface-card dark:bg-slate-800 text-ink-primary dark:text-slate-200 px-2 py-1 rounded-[4px] text-[12px] font-semibold">${escapeHtml(service.badge)}</span>
         </div>
-        <a href="#booking" class="btn btn-card inline-flex items-center justify-center gap-2 min-h-[44px] px-[18px] py-[10px] rounded-[8px] text-[14px] font-semibold cursor-pointer border border-transparent transition-colors duration-150 w-full bg-primary text-white mt-4 hover:bg-primary-hover">
+        <a href="contacts.html#booking" class="btn btn-card inline-flex items-center justify-center gap-2 min-h-[44px] px-[18px] py-[10px] rounded-[8px] text-[14px] font-semibold cursor-pointer border border-transparent transition-colors duration-150 w-full bg-primary text-white mt-4 hover:bg-primary-hover">
           Записатись на діагностику
           <svg class="icon-svg icon-inline inline-block w-[1em] h-[1em] fill-current shrink-0 align-middle ml-[2px]" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
         </a>

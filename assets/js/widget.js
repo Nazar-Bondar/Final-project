@@ -382,25 +382,38 @@
     applyBtn.addEventListener('click', () => {
       if (!lastSummary) return;
 
-      const radio = document.querySelector(
-        `input[name="deviceType"][value="${lastSummary.device.bookingRadio}"]`
-      );
-      if (radio) {
-        radio.checked = true;
-        radio.dispatchEvent(new Event('change', { bubbles: true }));
-      }
-
       const msgField = document.getElementById('message');
       if (msgField) {
+        const radio = document.querySelector(
+          `input[name="deviceType"][value="${lastSummary.device.bookingRadio}"]`
+        );
+        if (radio) {
+          radio.checked = true;
+          radio.dispatchEvent(new Event('change', { bubbles: true }));
+        }
         msgField.value = lastSummary.text;
         msgField.dispatchEvent(new Event('input', { bubbles: true }));
         msgField.dispatchEvent(new Event('blur', { bubbles: true }));
+
+        const booking = document.getElementById('booking');
+        if (booking) {
+          booking.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        return;
       }
 
-      const booking = document.getElementById('booking');
-      if (booking) {
-        booking.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      try {
+        sessionStorage.setItem(
+          'chipbyte-calc-transfer',
+          JSON.stringify({
+            bookingRadio: lastSummary.device.bookingRadio,
+            text: lastSummary.text
+          })
+        );
+      } catch (_) {
+        // ігноруємо помилку sessionStorage
       }
+      window.location.href = 'contacts.html#booking';
     });
 
     // Скидання поточного режиму

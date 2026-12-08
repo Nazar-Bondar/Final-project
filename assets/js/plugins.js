@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
       slidesPerView: 1,
       spaceBetween: 24,
       initialSlide: 0,
-      rewind: true,
+      loop: true,
       grabCursor: true,
       autoplay: {
         delay: 4500,

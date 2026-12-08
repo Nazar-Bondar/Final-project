@@ -284,3 +284,99 @@ html {
     display: none;
   }
 }
+
+/* ==========================================================================
+   DARK MODE ДОПОВНЕННЯ (працюють лише при класі .dark на <html>)
+   ========================================================================== */
+
+@media (min-width: 1201px) {
+  .dark .hero-bg {
+    background-image:
+      linear-gradient(90deg, rgba(2, 6, 23, 0.94) 0%, rgba(2, 6, 23, 0.84) 50%, rgba(2, 6, 23, 0.45) 100%),
+      url('../assets/images/hero-banner.webp');
+  }
+}
+
+.dark .typed-cursor {
+  color: #D4AF37;
+}
+
+.dark .burger-btn.is-active {
+  background-color: rgba(22, 78, 59, 0.35);
+  border-color: #10B981;
+}
+
+.dark .calc-checkbox-card:has(input:checked) {
+  background-color: rgba(22, 78, 59, 0.32);
+  border-color: #10B981;
+}
+
+.dark .calc-checkbox-card.is-disabled {
+  background-color: #1E293B;
+}
+
+.dark .calc-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23D4AF37' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+}
+
+@supports (appearance: base-select) {
+  .dark .calc-select:open {
+    border-color: #10B981;
+    border-bottom-color: #334155;
+  }
+
+  .dark .calc-select::picker(select) {
+    background-color: #0F172A;
+    border-color: #10B981;
+  }
+
+  .dark .calc-select option {
+    color: #F1F5F9;
+  }
+
+  .dark .calc-select option:hover {
+    background-color: rgba(22, 78, 59, 0.4);
+    color: #34D399;
+  }
+}
+
+.dark #diagnosticForm input.is-invalid,
+.dark #diagnosticForm textarea.is-invalid,
+.dark .calc-input.is-invalid {
+  background-color: #0F172A;
+}
+
+.dark #diagnosticForm input.is-valid,
+.dark #diagnosticForm textarea.is-valid {
+  background-color: #0F172A;
+}
+
+.dark .radio-item input[type="radio"]:checked + label {
+  color: #34D399;
+  background-color: rgba(22, 78, 59, 0.35);
+  border-color: #10B981;
+}
+
+.dark #submitBtn.is-passive {
+  background-color: #1E293B;
+  color: #94A3B8;
+  border-color: #334155;
+}
+
+.dark .testimonials-slider-wrapper .swiper-button-prev,
+.dark .testimonials-slider-wrapper .swiper-button-next {
+  background: #0F172A;
+  border-color: #334155;
+  color: #D4AF37;
+}
+
+.dark .testimonials-slider-wrapper .swiper-button-prev:hover,
+.dark .testimonials-slider-wrapper .swiper-button-next:hover {
+  background: #164E3B;
+  border-color: #10B981;
+  color: #FFFFFF;
+}
+
+.dark .testimonials-slider-wrapper .testimonials-swiper .swiper-pagination .swiper-pagination-bullet-active::after {
+  background: #D4AF37;
+}

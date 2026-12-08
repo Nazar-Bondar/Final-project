@@ -20,84 +20,75 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 2. Лінива ініціалізація Swiper.js (прибирає Forced reflow на старті)
-  const swiperContainer = document.querySelector('.testimonials-swiper');
-  if (swiperContainer && typeof Swiper !== 'undefined') {
-    const initTestimonialsSwiper = () => {
-      new Swiper('.testimonials-swiper', {
-        slidesPerView: 1,
-        spaceBetween: 24,
-        initialSlide: 0,
-        loop: true,
-        grabCursor: true,
-        autoplay: {
-          delay: 4500,
-          disableOnInteraction: false,
-          pauseOnMouseEnter: true
-        },
-        pagination: {
-          el: '.testimonials-swiper .swiper-pagination',
-          clickable: true
-        },
-        navigation: {
-          nextEl: '.testimonials-slider-wrapper .swiper-button-next',
-          prevEl: '.testimonials-slider-wrapper .swiper-button-prev'
-        },
-        breakpoints: {
-          640: {
-            slidesPerView: 2,
-            spaceBetween: 20
-          },
-          1024: {
-            slidesPerView: 3,
-            spaceBetween: 24
-          }
-        }
-      });
-    };
+  // 2. Ініціалізація Swiper.js після завантаження відгуків із data/data.json
+  let swiperInitialized = false;
+  const initTestimonialsSwiper = () => {
+    const swiperContainer = document.querySelector('.testimonials-swiper');
+    if (swiperInitialized || !swiperContainer || typeof Swiper === 'undefined') return;
+    if (!swiperContainer.querySelectorAll('.swiper-slide').length) return;
 
-    if ('IntersectionObserver' in window) {
-      const swiperObserver = new IntersectionObserver((entries, observer) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          initTestimonialsSwiper();
-          observer.disconnect();
-        }
-      }, { rootMargin: '250px 0px' });
-      swiperObserver.observe(swiperContainer);
-    } else {
-      initTestimonialsSwiper();
-    }
-  }
-
-  // 3. Ініціалізація Fancybox для галереї виконаних робіт
-  if (typeof Fancybox !== 'undefined') {
-    Fancybox.bind('[data-fancybox="repair-gallery"]', {
-      Thumbs: {
-        autoStart: false
+    swiperInitialized = true;
+    new Swiper('.testimonials-swiper', {
+      slidesPerView: 1,
+      spaceBetween: 24,
+      initialSlide: 0,
+      rewind: true,
+      grabCursor: true,
+      autoplay: {
+        delay: 4500,
+        disableOnInteraction: false,
+        pauseOnMouseEnter: true
       },
+      pagination: {
+        el: '.testimonials-swiper .swiper-pagination',
+        clickable: true
+      },
+      navigation: {
+        nextEl: '.testimonials-slider-wrapper .swiper-button-next',
+        prevEl: '.testimonials-slider-wrapper .swiper-button-prev'
+      },
+      breakpoints: {
+        640: { slidesPerView: 2, spaceBetween: 20 },
+        1024: { slidesPerView: 3, spaceBetween: 24 }
+      }
+    });
+  };
+
+  initTestimonialsSwiper();
+  document.addEventListener('testimonials:loaded', initTestimonialsSwiper);
+
+  // 3. Ініціалізація Fancybox після завантаження кейсів із data/data.json
+  const initFancybox = () => {
+    if (typeof Fancybox === 'undefined') return;
+    if (!document.querySelector('[data-fancybox="repair-gallery"]')) return;
+    Fancybox.unbind('[data-fancybox="repair-gallery"]');
+    Fancybox.bind('[data-fancybox="repair-gallery"]', {
+      Thumbs: false,
       Toolbar: {
         display: {
           left: ['infobar'],
           middle: [],
-          right: ['iterateZoom', 'slideshow', 'fullscreen', 'close']
+          right: ['zoomIn', 'zoomOut', 'close']
         }
       }
     });
-  }
+  };
 
-  // 4. YouTube Click-to-Load фасад (нуль сторонніх запитів і кукі до кліку)
-  document.querySelectorAll('.video-facade').forEach((facadeBtn) => {
-    facadeBtn.addEventListener('click', () => {
-      const videoId = facadeBtn.dataset.videoId;
+  initFancybox();
+  document.addEventListener('cases:loaded', initFancybox);
+
+  // 4. Відео-фасад YouTube (підвантажує iframe тільки після кліку)
+  document.querySelectorAll('.video-facade').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const videoId = btn.dataset.videoId;
       if (!videoId) return;
-
       const iframe = document.createElement('iframe');
-      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`;
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1`;
       iframe.title = 'Промо-відео майстерні Chip & Byte';
-      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.className = 'absolute inset-0 w-full h-full border-0';
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
       iframe.allowFullscreen = true;
-
-      facadeBtn.replaceWith(iframe);
-    }, { once: true });
+      btn.replaceWith(iframe);
+    });
   });
 });

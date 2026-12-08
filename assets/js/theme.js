@@ -2,6 +2,7 @@
   'use strict';
 
   const STORAGE_KEY = 'chipbyte-theme';
+  let transitionTimer = null;
 
   function getPreferredTheme() {
     try {
@@ -13,9 +14,32 @@
     return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
 
-  function applyTheme(theme) {
+  function getTransitionDurationMs() {
+    const raw = getComputedStyle(document.documentElement)
+      .getPropertyValue('--theme-transition-duration')
+      .trim();
+    if (!raw) return 250;
+    if (raw.endsWith('ms')) return parseFloat(raw) || 0;
+    if (raw.endsWith('s')) return (parseFloat(raw) || 0) * 1000;
+    return parseFloat(raw) || 250;
+  }
+
+  function applyTheme(theme, animate = false) {
     const isDark = theme === 'dark';
-    document.documentElement.classList.toggle('dark', isDark);
+    const root = document.documentElement;
+
+    if (animate) {
+      const durationMs = getTransitionDurationMs();
+      if (durationMs > 0) {
+        root.classList.add('theme-transitioning');
+        clearTimeout(transitionTimer);
+        transitionTimer = setTimeout(() => {
+          root.classList.remove('theme-transitioning');
+        }, durationMs + 40);
+      }
+    }
+
+    root.classList.toggle('dark', isDark);
 
     document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
       btn.setAttribute('aria-pressed', String(isDark));
@@ -31,7 +55,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    applyTheme(getPreferredTheme());
+    applyTheme(getPreferredTheme(), false);
 
     document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -43,7 +67,7 @@
         } catch (_) {
           // ігноруємо помилку запису
         }
-        applyTheme(nextTheme);
+        applyTheme(nextTheme, true);
       });
     });
   });

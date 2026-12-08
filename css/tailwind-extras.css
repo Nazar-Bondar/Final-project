@@ -1,4 +1,22 @@
 /* ==========================================================================
+   ШВИДКІСТЬ СИНХРОННОГО ПЕРЕМИКАННЯ ТЕМИ (налаштовуй тут!)
+   Змінюй --theme-transition-duration (напр. 150ms, 250ms, 400ms або 0ms)
+   ========================================================================== */
+:root {
+  --theme-transition-duration: 200ms;
+}
+
+.theme-transitioning,
+.theme-transitioning *,
+.theme-transitioning *::before,
+.theme-transitioning *::after {
+  transition-property: background-color, border-color, color, fill, stroke, box-shadow !important;
+  transition-duration: var(--theme-transition-duration) !important;
+  transition-timing-function: ease-in-out !important;
+  transition-delay: 0ms !important;
+}
+
+/* ==========================================================================
    Мінімальні правила, які неможливо виразити стандартними класами Tailwind:
    - @supports (appearance: base-select) для стилізованого <select> у віджеті
    - SVG-іконка галочки для .is-valid у формі

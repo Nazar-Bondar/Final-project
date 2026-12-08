@@ -23,8 +23,15 @@
   }
 
   function buildServiceCard(service) {
+    const iconHtml = service.icon
+      ? `<div class="w-12 h-12 rounded-[10px] bg-surface-mint/70 dark:bg-emerald-950/60 flex items-center justify-center p-2 mb-4">
+          <img src="${escapeHtml(service.icon)}" alt="" width="36" height="36" class="w-9 h-9 object-contain" loading="lazy" aria-hidden="true">
+        </div>`
+      : '';
+
     return `
       <article class="service-card bg-surface-default dark:bg-slate-900 border border-border-subtle dark:border-slate-800 rounded-[12px] p-6 flex flex-col shadow-xs transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md hover:border-border-accent">
+        ${iconHtml}
         <h3 class="card-title font-heading text-[22px] leading-[1.3] font-semibold mb-2 text-ink-primary dark:text-slate-100">${escapeHtml(service.title)}</h3>
         <p class="card-desc text-[14px] text-ink-secondary dark:text-slate-300 leading-[1.45] mb-4 flex-grow">${escapeHtml(service.description)}</p>
         <div class="card-meta flex gap-2 mb-3">
